@@ -1,0 +1,23 @@
+
+#vecia-cookie-panel{position:relative;z-index:9998;font-family:'DM Sans',Arial,sans-serif}
+#vecia-cookie-panel [hidden],#vecia-cookie-reopen[hidden]{display:none!important}
+.vecia-cookie-banner,.vecia-cookie-settings{position:fixed;z-index:9998;left:18px;right:18px;bottom:18px;max-width:980px;margin:auto;background:#f4f0e6;color:#252b27;border:1px solid #b49a67;box-shadow:0 12px 45px rgba(0,0,0,.28);padding:22px 24px}
+.vecia-cookie-banner h2,.vecia-cookie-settings h2{font-family:'Playfair Display',Georgia,serif;color:#183b32;font-weight:500;font-size:25px;margin:0 0 8px}
+.vecia-cookie-banner p,.vecia-cookie-settings p{font-size:13px;line-height:1.55;margin:7px 0;color:#3a3f3a}
+.vecia-cookie-eyebrow{font-size:10px!important;letter-spacing:2px;font-weight:700;color:#713c46!important}
+.vecia-cookie-banner a,.vecia-cookie-settings a{color:#713c46}
+.vecia-cookie-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.vecia-cookie-actions button{appearance:none;border:1px solid #183b32;background:#183b32;color:#f4f0e6;padding:11px 16px;font:600 11px 'DM Sans',Arial,sans-serif;letter-spacing:.5px;cursor:pointer}
+.vecia-cookie-actions button:nth-child(2){background:transparent;color:#183b32}
+.vecia-cookie-actions button:nth-child(3){background:#e9e2d3;color:#183b32}
+.vecia-cookie-actions button:hover{outline:2px solid #b49a67;outline-offset:2px}
+.vecia-cookie-settings{max-width:650px;max-height:85vh;overflow:auto}
+.vecia-cookie-option{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:12px 0;border-bottom:1px solid rgba(24,59,50,.16)}
+.vecia-cookie-option strong{display:block;color:#183b32;font-size:14px}
+.vecia-cookie-option small{display:block;color:#62645d;font-size:12px;line-height:1.4;margin-top:3px}
+.vecia-cookie-option input{width:20px;height:20px;accent-color:#183b32;flex-shrink:0}
+.vecia-cookie-small{font-size:12px!important}
+#vecia-cookie-reopen{position:fixed;z-index:9997;bottom:12px;left:12px;border:1px solid #b49a67;background:#183b32;color:#f4f0e6;padding:10px 13px;font:600 11px 'DM Sans',Arial,sans-serif;cursor:pointer}
+@media(max-width:600px){.vecia-cookie-banner,.vecia-cookie-settings{left:8px;right:8px;bottom:8px;padding:17px}.vecia-cookie-actions{display:grid;grid-template-columns:1fr}.vecia-cookie-actions button{width:100%}.vecia-cookie-banner h2,.vecia-cookie-settings h2{font-size:22px}}
+
+@media(max-width:600px){.vecia-cookie-banner a,.vecia-cookie-settings a{display:inline-flex;align-items:center;min-height:44px}}

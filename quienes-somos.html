@@ -1,438 +1,75 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Conoce VECIA Juristas, su identidad y su filosofía.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quiénes somos | VECIA Juristas</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-:root {
-    --verde:#183b32;
-    --verde-claro:#294d42;
-    --crema:#f4f0e6;
-    --papel:#e9e2d3;
-    --burdeos:#713c46;
-    --dorado:#b49a67;
-    --tinta:#252b27;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--crema);color:var(--tinta);font-family:'DM Sans',sans-serif;line-height:1.7}
-a{text-decoration:none;color:inherit}
-.contenedor{width:min(1160px,90%);margin:auto}
-
-header{background:var(--verde);color:var(--crema);border-bottom:1px solid rgba(180,154,103,.45)}
-.cabecera{min-height:100px;display:flex;justify-content:space-between;align-items:center;gap:25px}
-.logo{font-family:'Playfair Display',serif;font-size:35px;letter-spacing:5px}
-.logo span{color:var(--dorado)}
-nav{display:flex;flex-wrap:wrap;gap:22px}
-nav a{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#e8e2d7}
-nav a:hover{color:var(--dorado)}
-
-.hero{background:var(--verde);color:var(--crema);padding:75px 0 85px}
-.etiqueta{color:var(--dorado);text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:700;margin-bottom:20px}
-h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}
-.hero h1{font-size:clamp(42px,6vw,68px);line-height:1.12;max-width:800px}
-.hero h1 span{color:var(--dorado);font-style:italic}
-.hero p.descripcion{max-width:650px;color:#dedbd0;margin-top:25px;font-size:16px}
-
-.seccion{padding:85px 0}
-.presentacion{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
-.foto{min-height:480px;background:url('IMG-20261020-WA0002(1).jpg') center 30%/cover no-repeat;border:8px solid var(--papel);box-shadow:15px 15px 0 rgba(180,154,103,.25)}
-h2{font-size:clamp(34px,4vw,48px);line-height:1.2;color:var(--verde);margin-bottom:25px}
-.texto{color:#55574f}
-.texto p+p{margin-top:18px}
-
-.frase{background:var(--papel);padding:55px 0;text-align:center}
-.frase blockquote{font-family:'Playfair Display',serif;font-size:clamp(22px,3vw,32px);color:var(--verde);max-width:850px;margin:auto}
-.frase span{display:block;margin-top:17px;color:var(--burdeos);font-size:11px;letter-spacing:3px;text-transform:uppercase}
-
-.filosofia{background:var(--verde);color:var(--crema)}
-.filosofia h2{color:var(--crema)}
-.filosofia .etiqueta{color:var(--dorado)}
-.filosofia-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
-.tarjeta{border:1px solid rgba(180,154,103,.4);padding:30px;min-height:210px}
-.tarjeta .numero{font-family:'Playfair Display',serif;font-size:30px;color:var(--dorado);margin-bottom:15px}
-.tarjeta h3{font-size:23px;margin-bottom:12px}
-.tarjeta p{font-size:14px;color:#d4d4c9}
-
-.volver{display:inline-block;margin-top:30px;color:var(--burdeos);font-weight:700;border-bottom:1px solid var(--dorado);padding-bottom:5px}
-
-footer{background:#122c25;color:#d8d4c9;padding:35px 0;text-align:center}
-.footer-logo{font-family:'Playfair Display',serif;font-size:26px;letter-spacing:4px;color:var(--crema);margin-bottom:10px}
-footer p{font-size:12px;color:#bdb9ad}
-footer .lema{color:var(--dorado);margin-bottom:15px}
-
-@media(max-width:800px){
-.cabecera{padding:22px 0;flex-direction:column}
-nav{justify-content:center;gap:13px 17px}
-nav a{font-size:10px}
-.presentacion{grid-template-columns:1fr;gap:35px}
-.foto{min-height:390px}
-.filosofia-grid{grid-template-columns:1fr}
-.seccion{padding:65px 0}
-}
-@media(max-width:420px){
-.logo{font-size:30px}
-.foto{min-height:300px}
-}
-
-.enlaces-legales {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px 28px;
-    margin-top: 28px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(180, 154, 103, 0.28);
-}
-
-.enlaces-legales a,
-.enlaces-legales button {
-    color: #e9e2d3;
-    font-family: inherit;
-    font-size: 0.82rem;
-    text-decoration: none;
-    background: none;
-    border: none;
-    padding: 5px 0;
-    cursor: pointer;
-    opacity: 0.8;
-}
-
-.enlaces-legales a:hover,
-.enlaces-legales button:hover {
-    color: #b49a67;
-    opacity: 1;
-}
-
-@media (max-width: 600px) {
-    .enlaces-legales {
-        flex-direction: column;
-        gap: 9px;
-        margin-top: 22px;
-    }
-}
-
-.footer-vecia {
-    background: #183b32;
-    color: #f4f0e6;
-    padding: 48px 0 20px;
-    text-align: left;
-}
-
-.footer-superior {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
-    gap: 35px;
-    padding-bottom: 35px;
-}
-
-.footer-identidad {
-    max-width: 280px;
-}
-
-.footer-vecia .footer-logo {
-    color: #f4f0e6;
-    letter-spacing: 2px;
-    font-size: 1.15rem;
-    margin-bottom: 10px;
-}
-
-.footer-vecia .lema {
-    color: #d8cbb3;
-    font-size: 0.88rem;
-    line-height: 1.7;
-}
-
-.footer-columna {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-}
-
-.footer-columna h3 {
-    color: #b49a67;
-    font-size: 1.05rem;
-    margin-bottom: 5px;
-}
-
-.footer-columna a,
-.footer-columna button {
-    color: #e9e2d3;
-    font-family: inherit;
-    font-size: 0.84rem;
-    text-decoration: none;
-    background: none;
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    text-align: left;
-}
-
-.footer-columna a:hover,
-.footer-columna button:hover {
-    color: #b49a67;
-}
-
-.footer-inferior {
-    border-top: 1px solid rgba(180,154,103,.3);
-    padding-top: 20px;
-    text-align: center;
-}
-
-@media(max-width:800px) {
-    .footer-superior {
-        grid-template-columns: repeat(2,1fr);
-        gap: 32px 22px;
-    }
-}
-
-@media(max-width:480px) {
-    .footer-superior {
-        grid-template-columns: 1fr 1fr;
-        gap: 28px 18px;
-    }
-
-    .footer-identidad {
-        grid-column: 1 / -1;
-        max-width: 100%;
-    }
-}
-
-.redes-iconos {
-    display: flex;
-    align-items: center;
-    gap: 17px;
-}
-
-.redes-iconos a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 25px;
-    height: 25px;
-}
-
-.redes-iconos img {
-    width: 21px;
-    height: 21px;
-    transition: transform .2s ease, opacity .2s ease;
-}
-
-.redes-iconos a:hover img {
-    transform: translateY(-3px);
-    opacity: .7;
-}
-.icono-linkedin {
-    filter: brightness(0) invert(0.9);
-}
-</style>
+<meta name="description" content="VECIA Juristas es un proyecto personal dedicado al Derecho, el análisis jurídico y la divulgación, desde el rigor, la claridad y la reflexión.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quiénes somos | VECIA Juristas">
+<meta property="og:description" content="VECIA Juristas es un proyecto personal dedicado al Derecho, el análisis jurídico y la divulgación, desde el rigor, la claridad y la reflexión.">
+<meta property="og:image" content="logo-vecia.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fdf6e6">
+<link rel="icon" href="logo-vecia.jpg">
+<link rel="preload" href="playfair.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="vecia3.css">
 <link rel="stylesheet" href="cookies.css">
-<script src="cookies.js" defer></script>
 </head>
-
 <body>
-
-<header>
-<div class="contenedor cabecera">
-<a href="index.html" class="logo">VECIA<span>.</span></a>
-<nav>
-<a href="index.html">Inicio</a>
-<a href="quienes-somos.html">Quiénes somos</a>
-<a href="servicios.html">Servicios</a>
-<a href="articulos.html">Artículos</a>
-<a href="index.html#contacto">Contacto</a>
-</nav>
-</div>
+<div id="prog" aria-hidden="true"></div>
+<header id="top-bar">
+  <div class="wrap bar">
+    <a href="index.html" aria-label="VECIA Juristas - Inicio"><img src="logo-vecia-cabecera.jpg" alt="VECIA Juristas. Divulgación, futuro y mucho más Derecho"></a>
+    <nav aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="quienes-somos.html" aria-current="page">Quiénes somos</a><a href="servicios.html">Ámbitos</a><a href="articulos.html">Artículos</a><a href="index.html#legislacion">Legislación</a><a href="index.html#contacto" class="cta">Contacto</a></nav>
+    <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="sheet"><span></span><span></span></button>
+  </div>
 </header>
-
-<main>
-
-<section class="hero">
-<div class="contenedor">
-<p class="etiqueta">VECIA Juristas · Nuestra identidad</p>
-<h1>El Derecho comienza con una <span>mirada.</span></h1>
-<p class="descripcion">
-Un proyecto personal que entiende el conocimiento jurídico
-como una herramienta para comprender, analizar y afrontar
-la realidad.
-</p>
-</div>
-</section>
-
-<section class="seccion">
-<div class="contenedor presentacion">
-
-<div class="foto" role="img" aria-label="Retrato profesional"></div>
-
-<div>
-<p class="etiqueta" style="color:var(--burdeos)">01 / Nuestra presentación</p>
-<h2>¿Quién está detrás de VECIA?</h2>
-
-<div class="texto">
-<p>
-VECIA Juristas es una iniciativa personal que nace de la
-vocación por el Derecho, el estudio y el análisis de las
-cuestiones jurídicas.
-</p>
-
-<p>
-Su propósito es construir un espacio en el que el
-asesoramiento, la consultoría y la reflexión jurídica
-ocupen un lugar central.
-</p>
-
-<p>
-Un proyecto con identidad propia, concebido desde la
-seriedad, el rigor y la atención a las circunstancias
-particulares de cada cuestión.
-</p>
-</div>
-
-</div>
-</div>
-</section>
-
-<section class="frase">
-<div class="contenedor">
-<blockquote>
-«Asesoramiento, consultoría y mucho + Derecho».
-</blockquote>
-<span>La identidad de VECIA Juristas</span>
-</div>
-</section>
-
-<section class="seccion filosofia">
-<div class="contenedor">
-
-<p class="etiqueta">02 / Nuestra filosofía</p>
-<h2>Una forma de trabajar y entender el Derecho.</h2>
-
-<div class="filosofia-grid">
-
-<article class="tarjeta">
-<div class="numero">01</div>
-<h3>Rigor</h3>
-<p>
-El estudio y el análisis cuidadoso como punto de partida
-para comprender las cuestiones jurídicas.
-</p>
-</article>
-
-<article class="tarjeta">
-<div class="numero">02</div>
-<h3>Claridad</h3>
-<p>
-Explicar las cuestiones jurídicas de forma comprensible,
-sin renunciar a la precisión.
-</p>
-</article>
-
-<article class="tarjeta">
-<div class="numero">03</div>
-<h3>Reflexión</h3>
-<p>
-Entender el Derecho también como una realidad viva,
-vinculada a la sociedad y a las personas.
-</p>
-</article>
-
-</div>
-
-</div>
-</section>
-
-<section class="seccion">
-<div class="contenedor">
-<p class="etiqueta" style="color:var(--burdeos)">VECIA Juristas</p>
-<h2>Asesoramiento, consultoría y mucho + Derecho.</h2>
-<p class="texto">
-Un espacio para el conocimiento jurídico, el análisis
-y la reflexión.
-</p>
-<a href="index.html" class="volver">← Volver a la página principal</a>
-</div>
-</section>
-
+<div class="sheet" id="sheet"><a href="index.html">Inicio</a><a href="quienes-somos.html">Quiénes somos</a><a href="servicios.html">Ámbitos</a><a href="articulos.html">Artículos</a><a href="index.html#legislacion">Legislación</a><a href="index.html#contacto">Contacto</a></div>
+<main id="top">
+<section class="phero split"><div class="wrap">
+ <div><p class="tag"><b>01</b><i></i>VECIA Juristas · Nuestra identidad</p>
+ <h1>El Derecho comienza con una <em>mirada.</em></h1>
+ <p class="lead">Un proyecto personal que entiende el conocimiento jurídico como una herramienta para comprender, analizar y afrontar la realidad.</p></div>
+ <div class="portrait"><div class="disc" aria-hidden="true"></div><div class="ph"><img src="retrato-vecia.jpg" alt="Retrato profesional de Juan Carlos García Vega" id="foto" fetchpriority="high"></div></div>
+</div></section>
+<section class="sec"><div class="wrap two">
+ <div class="rv"><p class="tag"><b>02</b><i></i>Nuestra presentación</p><h2>¿Quién está detrás de <em>VECIA</em>?</h2></div>
+ <div class="txt2 rv" style="--d:.12s">
+  <p>VECIA Juristas es una iniciativa personal que nace de la vocación por el Derecho, el estudio y el análisis de las cuestiones jurídicas.</p>
+  <p>Su propósito es construir un espacio en el que el análisis, el estudio y la reflexión jurídica ocupen un lugar central.</p>
+  <p>Un proyecto con identidad propia, concebido desde la seriedad, el rigor y la atención a las circunstancias particulares de cada cuestión.</p>
+ </div></div></section>
+<section class="quote"><div class="big" aria-hidden="true">§</div><div class="wrap"><p class="tag"><b>03</b><i></i>La identidad de VECIA Juristas</p>
+ <blockquote id="bq">«Divulgación, Futuro y mucho + Derecho».</blockquote><cite>La identidad de VECIA Juristas</cite></div></section>
+<section class="sec"><div class="wrap">
+ <div class="rv"><p class="tag"><b>04</b><i></i>Nuestra filosofía</p><h2>Una forma de trabajar y entender el <em>Derecho.</em></h2></div>
+ <div class="fil">
+  <div class="rv"><span class="n">01</span><h3>Rigor</h3><p>El estudio y el análisis cuidadoso como punto de partida para comprender las cuestiones jurídicas.</p></div>
+  <div class="rv"><span class="n">02</span><h3>Claridad</h3><p>Explicar las cuestiones jurídicas de forma comprensible, sin renunciar a la precisión.</p></div>
+  <div class="rv"><span class="n">03</span><h3>Reflexión</h3><p>Entender el Derecho también como una realidad viva, vinculada a la sociedad y a las personas.</p></div>
+ </div></div></section>
+<section class="sec band"><div class="wrap rv"><p class="tag"><b></b><i></i>VECIA Juristas</p>
+ <h2>Divulgación, Futuro y mucho + <em>Derecho.</em></h2>
+ <p>Un espacio para el conocimiento jurídico, el análisis y la reflexión.</p>
+ <div class="row"><a href="index.html#contacto" class="btn">Contacto <span class="ar">→</span></a><a href="index.html" class="btn ghost">← Volver a la página principal</a></div></div></section>
 </main>
-
-
-
-<footer class="footer-vecia">
-    <div class="contenedor">
-
-        <div class="footer-superior">
-
-            <div class="footer-identidad">
-                <div class="footer-logo">VECIA JURISTAS</div>
-                <p class="lema">
-                    Asesoramiento, consultoría y mucho + Derecho
-                </p>
-            </div>
-
-            <div class="footer-columna">
-                <h3>Legal</h3>
-                <a href="aviso-legal.html">Aviso legal</a>
-                <a href="politica-privacidad.html">Política de privacidad</a>
-                <a href="politica-cookies.html">Política de cookies</a>
-                <button type="button"
-                    onclick="window.VECIAConsent && window.VECIAConsent.openSettings()">
-                    Configurar cookies
-                </button>
-            </div>
-
-           
-<div class="footer-columna">
-    <h3>Redes</h3>
-    <div class="redes-iconos">
-        <a href="https://www.instagram.com/vecia_juancgv/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <img src="https://cdn.simpleicons.org/instagram/e9e2d3" alt="Instagram">
-        </a>
-        <a href="https://x.com/Vecia_juristas" target="_blank" rel="noopener noreferrer" aria-label="X">
-            <img src="https://cdn.simpleicons.org/x/e9e2d3" alt="X">
-        </a>
-        <a href="https://www.tiktok.com/@vecia.juristas" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-            <img src="https://cdn.simpleicons.org/tiktok/e9e2d3" alt="TikTok">
-        </a>
-        <a href="https://www.linkedin.com/in/juan-carlos-garcía-vega-58001a359/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <img src="https://api.iconify.design/mdi/linkedin.svg?color=%23e9e2d3" alt="LinkedIn">
-        </a>
+<footer>
+  <div class="wrap">
+    <div class="fgr">
+      <div><img src="logo-vecia.jpg" alt="VECIA Juristas"></div>
+      <div><h4>Legal</h4><a href="aviso-legal.html">Aviso legal</a><a href="politica-privacidad.html">Política de privacidad</a><a href="politica-cookies.html">Política de cookies</a><button type="button" onclick="window.VECIAConsent && window.VECIAConsent.openSettings()">Configurar cookies</button></div>
+      <div><h4>Redes</h4>
+        <a href="https://www.instagram.com/vecia_juancgv/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://x.com/Vecia_juristas" target="_blank" rel="noopener noreferrer">X</a>
+        <a href="https://www.tiktok.com/@vecia.juristas" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://www.linkedin.com/in/juan-carlos-garcía-vega-58001a359/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+      <div><h4>Contacto</h4><a href="mailto:juancgv36@gmail.com">juancgv36@gmail.com</a><a href="tel:+34634260689">634 260 689</a><a href="https://wa.me/34634260689" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
     </div>
-</div>
-
-
-            <div class="footer-columna">
-                <h3>Contacto</h3>
-                <a href="mailto:juancgv36@gmail.com">
-                    juancgv36@gmail.com
-                </a>
-                <a href="tel:+34634260689">
-                    634 260 689
-                </a>
-                <a href="https://wa.me/34634260689"
-                   target="_blank" rel="noopener noreferrer">
-                    WhatsApp
-                </a>
-            </div>
-
-        </div>
-
-        <div class="footer-inferior">
-            <p>© 2026 VECIA Juristas. Todos los derechos reservados.</p>
-        </div>
-
-    </div>
+    <p class="copy">© 2026 VECIA Juristas. Todos los derechos reservados.</p>
+  </div>
 </footer>
-
-
-
+<script src="vecia3.js"></script>
+<script src="cookies.js" defer></script>
 </body>
 </html>
