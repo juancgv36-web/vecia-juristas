@@ -58,7 +58,7 @@ nav a:not(.cta):hover::after{transform:scaleX(1)}
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 38%;
+    object-position: center 25%;
     transform: scale(1);
     will-change: transform;
 }
