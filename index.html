@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -15,9 +16,80 @@
 <link rel="preload" href="playfair.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="vecia3.css">
 <link rel="stylesheet" href="cookies.css">
+
+<style>
+/* Reproductor audiovisual integrado en VECIA */
+.vecia-video {
+  position: relative;
+  isolation: isolate;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #183b32;
+  box-shadow: 0 30px 70px -35px rgba(21,32,27,.6);
+}
+
+.vecia-video video {
+  display: block;
+  width: 100%;
+  max-height: 640px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #183b32;
+}
+
+.vecia-video .video-sound {
+  position: absolute;
+  right: 17px;
+  bottom: 17px;
+  z-index: 3;
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(180,154,103,.85);
+  border-radius: 50%;
+  background: rgba(24,59,50,.9);
+  color: #f4f0e6;
+  font-size: 19px;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0,0,0,.2);
+  transition: background .25s ease, transform .25s ease;
+}
+
+.vecia-video .video-sound:hover {
+  background: #294d42;
+  transform: scale(1.08);
+}
+
+.vecia-video .video-sound:focus-visible {
+  outline: 3px solid #b49a67;
+  outline-offset: 4px;
+}
+
+@media(max-width:600px) {
+  .vecia-video {
+    border-radius: 18px;
+  }
+
+  .vecia-video .video-sound {
+    width: 40px;
+    height: 40px;
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .vecia-video .video-sound {
+    transition: none;
+  }
+}
+</style>
 </head>
+
 <body>
 <div id="prog" aria-hidden="true"></div>
+
 <header id="top-bar">
   <div class="wrap bar">
     <a href="index.html" aria-label="VECIA Juristas - Inicio"><img src="logo-vecia-cabecera.jpg" alt="VECIA Juristas. Divulgación, futuro y mucho más Derecho"></a>
@@ -32,6 +104,7 @@
     <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="sheet"><span></span><span></span></button>
   </div>
 </header>
+
 <div class="sheet" id="sheet">
   <a href="index.html">Inicio</a><a href="quienes-somos.html">Quiénes somos</a><a href="servicios.html">Ámbitos</a><a href="articulos.html">Artículos</a><a href="#legislacion">Legislación</a><a href="#contacto">Contacto</a>
 </div>
@@ -74,7 +147,31 @@
 
 <section class="pres">
   <div class="wrap">
-    <div class="vid rv"><video controls playsinline preload="metadata"><source src="Presentación de VECIA – 2 Dec 2026, 3.14 pm_20261202_151441_0000.mp4" type="video/mp4">Tu navegador no permite reproducir este vídeo.</video></div>
+
+    <div class="vid rv vecia-video" id="veciaVideoFrame">
+      <video
+        id="veciaPresentacion"
+        autoplay
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        preload="auto"
+        aria-label="Vídeo de presentación de VECIA Juristas">
+        <source src="Presentación de VECIA – 2 Dec 2026, 3.14 pm_20261202_151441_0000.mp4" type="video/mp4">
+        Tu navegador no permite reproducir este vídeo.
+      </video>
+
+      <button
+        class="video-sound"
+        id="veciaVideoSound"
+        type="button"
+        aria-label="Activar sonido"
+        aria-pressed="false">
+        <span aria-hidden="true">🔇</span>
+      </button>
+    </div>
+
     <div class="rv" style="--d:.15s">
       <p class="tag"><b>03</b><i></i>Una forma de entender el Derecho</p>
       <h2>Conocimiento, criterio y <em>compromiso.</em></h2>
@@ -156,6 +253,48 @@
     <p class="copy">© 2026 VECIA Juristas. Todos los derechos reservados.</p>
   </div>
 </footer>
+
+<script>
+/* Reproducción automática y control de sonido */
+(function(){
+  const video = document.getElementById('veciaPresentacion');
+  const sound = document.getElementById('veciaVideoSound');
+
+  if (!video || !sound) return;
+
+  video.muted = true;
+  video.defaultMuted = true;
+  video.loop = true;
+
+  function startVideo(){
+    video.play().catch(function(){
+      // Algunos navegadores pueden bloquear la reproducción automática.
+      // El vídeo podrá iniciarse cuando el usuario interactúe con la página.
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startVideo, {once:true});
+  } else {
+    startVideo();
+  }
+
+  sound.addEventListener('click', function(){
+    video.muted = !video.muted;
+
+    if (video.muted) {
+      sound.innerHTML = '<span aria-hidden="true">🔇</span>';
+      sound.setAttribute('aria-label', 'Activar sonido');
+      sound.setAttribute('aria-pressed', 'false');
+    } else {
+      video.volume = 1;
+      sound.innerHTML = '<span aria-hidden="true">🔊</span>';
+      sound.setAttribute('aria-label', 'Silenciar vídeo');
+      sound.setAttribute('aria-pressed', 'true');
+    }
+  });
+})();
+</script>
 
 <script src="vecia3.js"></script>
 <script src="cookies.js" defer></script>
